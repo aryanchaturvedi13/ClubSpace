@@ -128,56 +128,57 @@ export default function ClubsPage() {
             <AnimatedCard
               key={club.id}
               className="border-0 shadow-lg bg-card/80 backdrop-blur-sm group animate-in fade-in-0 slide-in-from-bottom-4 duration-700"
-              style={{ animationDelay: `${index * 100}ms` }}
               hoverScale={true}
               glowEffect={true}
             >
-              <div className="relative overflow-hidden">
-                <img
-                  src={club.coverImage || "/placeholder.svg"}
-                  alt={club.name}
-                  className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div
-                  className={`absolute inset-0 bg-gradient-to-t ${club.colors.primary} opacity-60 group-hover:opacity-70 transition-opacity duration-300`}
-                />
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-white/90 text-foreground hover:bg-white transition-all duration-200 hover:scale-105">
-                    {club.category}
-                  </Badge>
+              <div style={{ animationDelay: `${index * 100}ms` }}>
+                <div className="relative overflow-hidden">
+                  <img
+                    src={club.coverImage || "/placeholder.svg"}
+                    alt={club.name}
+                    className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div
+                    className={`absolute inset-0 bg-gradient-to-t ${club.colors.primary} opacity-60 group-hover:opacity-70 transition-opacity duration-300`}
+                  />
+                  <div className="absolute top-4 left-4">
+                    <Badge className="bg-white/90 text-foreground hover:bg-white transition-all duration-200 hover:scale-105">
+                      {club.category}
+                    </Badge>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 transform group-hover:translate-y-[-4px] transition-transform duration-300">
+                    <h3 className="text-xl font-bold text-white mb-1">{club.name}</h3>
+                    <p className="text-white/90 text-sm">{club.description}</p>
+                  </div>
                 </div>
-                <div className="absolute bottom-4 left-4 right-4 transform group-hover:translate-y-[-4px] transition-transform duration-300">
-                  <h3 className="text-xl font-bold text-white mb-1">{club.name}</h3>
-                  <p className="text-white/90 text-sm">{club.description}</p>
-                </div>
+
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Users className="w-4 h-4" />
+                      <span>{club.memberCount} members</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Calendar className="w-4 h-4" />
+                      <span>Est. {club.foundedYear}</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <div>
+                      <h4 className="font-semibold text-sm text-foreground mb-1">Meeting Schedule</h4>
+                      <p className="text-sm text-muted-foreground">{club.meetingSchedule}</p>
+                    </div>
+
+                    <Link href={`/clubs/${club.slug}`}>
+                      <GradientButton className="w-full">
+                        Learn More
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
+                      </GradientButton>
+                    </Link>
+                  </div>
+                </CardContent>
               </div>
-
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Users className="w-4 h-4" />
-                    <span>{club.memberCount} members</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Calendar className="w-4 h-4" />
-                    <span>Est. {club.foundedYear}</span>
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <div>
-                    <h4 className="font-semibold text-sm text-foreground mb-1">Meeting Schedule</h4>
-                    <p className="text-sm text-muted-foreground">{club.meetingSchedule}</p>
-                  </div>
-
-                  <Link href={`/clubs/${club.slug}`}>
-                    <GradientButton className="w-full">
-                      Learn More
-                      <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-                    </GradientButton>
-                  </Link>
-                </div>
-              </CardContent>
             </AnimatedCard>
           ))}
         </div>

@@ -1,6 +1,8 @@
 "use client"
 
 import type React from "react"
+"use client"
+import { supabase } from "@/lib/supabaseClient"
 
 import { useState } from "react"
 import { CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -16,16 +18,14 @@ export default function LoginPage() {
   const [userType, setUserType] = useState<"student" | "club-head" | "admin">("student")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
+  const [message, setMessage]= useState("")
   const [isLoading, setIsLoading] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
 
   const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-
-    await new Promise((resolve) => setTimeout(resolve, 1500))
-
-    console.log(`Logging in as ${userType} with email: ${email}`)
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+    if (error) setMessage(error.message)
+    else setMessage("Logged in!")
 
     // Redirect based on user type
     if (userType === "admin") {
